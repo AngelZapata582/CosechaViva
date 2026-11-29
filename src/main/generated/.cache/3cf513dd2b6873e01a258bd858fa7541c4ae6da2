@@ -1,4 +1,14 @@
-// 26.3	-999999999-01-01T00:00:00	Cosecha Viva/Cosecha Viva worldgen
+// 26.3	-999999999-01-01T00:00:00	Cosecha Viva/Cosecha Viva dynamic registries
+84f6b93c72609242a9254448bc35188addeee4c7 data/cosechaviva/trade_set/farmer/level_2_seeds.json
+93fb0897d4eee168cbacd7fff36e1c3c03000dd1 data/cosechaviva/villager_trade/farmer/2/emerald_beans.json
+e39432a3b796e5408d11a80ee0ccdb08420667f2 data/cosechaviva/villager_trade/farmer/2/emerald_chili_seeds.json
+19f2d0b5c48b73c6df48262fa8f0ec03a30e177c data/cosechaviva/villager_trade/farmer/2/emerald_corn_kernels.json
+77a8e54bb18239ac50f3588ecda239ad38d2f8b0 data/cosechaviva/villager_trade/farmer/2/emerald_lettuce_seeds.json
+b690992d27348a6aa1464ffe6ea305130d790116 data/cosechaviva/villager_trade/farmer/2/emerald_onion.json
+e7960558decc279e81e99d22caf51276c004eb88 data/cosechaviva/villager_trade/farmer/2/emerald_rice_seeds.json
+79ceb3fda98ba26b8c7d9c40cb3194836c8f76df data/cosechaviva/villager_trade/farmer/2/emerald_tomato_seeds.json
+eacd7be1c6df4aef95a45313c0a307e800582c9b data/cosechaviva/villager_trade/wandering_trader/emerald_corn_kernels.json
+bf088b93962e2eb91e2cc1a959246b934a15701a data/cosechaviva/villager_trade/wandering_trader/emerald_strawberry.json
 6f54bafdcfdf63061b6d9426733d16bd0c9c3153 data/cosechaviva/worldgen/feature/wild_beans.json
 89d9dab674f76e5468eae22c296a6d8b2269a507 data/cosechaviva/worldgen/feature/wild_chili.json
 72c69daad3549fbb03037de2a4137a717366d6f0 data/cosechaviva/worldgen/feature/wild_chili_desert.json

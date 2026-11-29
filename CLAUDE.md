@@ -33,7 +33,11 @@ Mod privado de Fabric de comida: cultivos nuevos, ingredientes y recetas al esti
 - `RecipeSerializer` es un record `(MapCodec, StreamCodec)`; se registra en `BuiltInRegistries.RECIPE_SERIALIZER`.
 - Comida: `Item.Properties.food(FoodProperties, Consumable)`; efectos con `ApplyStatusEffectsConsumeEffect`/`RemoveStatusEffectsConsumeEffect`; recipiente al comer `usingConvertsTo`.
 - Bloques tipo pastel: `block/SliceableFoodBlock` (propiedad de mordidas estática en la subclase). Modelos: el pastel de fresa hereda `minecraft:block/cake*`; la pizza, plantillas propias estáticas `models/block/template_pizza*.json`.
-- Comercios de aldeanos: en datos (ver `../pueblovivo/CLAUDE.md`, `trade_set`).
+- **Comercios 26.3**: registros de datos `villager_trade` (`VillagerTrade.builder(new TradeCost(item, n), new ItemStackTemplate(item, n), usos, xp, descuento)`) agrupados por tag en un `trade_set` (`amount` al azar). Cada nivel de profesión apunta a un solo `trade_set` fijado en `VillagerProfession` (código): para sumar ofertas sin perder las vanilla hace falta el mixin `VillagerTradesMixin` (TAIL de `Villager.updateTrades`, invoker de `AbstractVillager.addOffersFromTradeSet`). Para el errante basta añadir al tag `minecraft:wandering_trader/common`. Ver `registry/ModTrades`.
+- Aldeanos que cultivan: tags `minecraft:villager_plantable_seeds` (plantan `BlockItem` en tierra de cultivo) y `villager_picks_up`; cosechan cualquier `CropBlock` maduro.
+- Comida de animales: tags `minecraft:chicken_food`, `pig_food`, `fox_food`.
+- Datagen: los componentes de los ítems no están enlazados (`item.components()` falla); y `Map.of` cambia de orden en cada ejecución (usar orden fijo para que el JSON no cambie).
+- Servidor dedicado en pruebas: `context.worldBuilder().createServer()` + `server.connect()`. Corre en `build/run/clientGameTest` y **exige el EULA** (`eula.txt` con `eula=true`); aceptarlo lo decide Angel, no Claude. Sin él, el test lo salta con aviso.
 - Código fuente de referencia: descompilar `~/.gradle/caches/fabric-loom/26.3/minecraft-merged.jar` con Vineflower (`~/.gradle/caches/modules-2/.../vineflower-1.12.0.jar`).
 
 ## Arte
@@ -43,4 +47,5 @@ Mod privado de Fabric de comida: cultivos nuevos, ingredientes y recetas al esti
 - `./gradlew runClientGameTest`: `Phase1ClientGameTest` (plantar con el ítem y no en suelo incorrecto, crecer con `random_tick_speed`, polvo de hueso, rangos de drops, cosecha y no-daño del arbusto de fresas, compostaje) y capturas `cosecha-*`.
 - `Phase2ClientGameTest`: plantar, crecer (arroz lejos del agua no crece), maíz (polvo de hueso por arriba, tope de piedra, romper por arriba suelta una vez), drops, semillas del pasto (3000 tiradas), cada feature silvestre y su presencia en los biomas, y un recorrido por 7 biomas reales generando chunks para encontrar cada cultivo silvestre. Capturas `fase2-*`.
 - `Phase3ClientGameTest`: cada receta del mod se fabrica/cocina con muestras de sus ingredientes, recipientes devueltos (20 recetas comprobadas a mano), avance de desbloqueo de cada receta y desbloqueo en vivo, valores de hambre/saturación de la tabla y efectos, pizza y pastel por rebanadas. Capturas `fase3-*`.
+- `Phase4ClientGameTest`: granjero aprendiz (2 vanilla + 2 semillas, 12 veces; novato sin semillas), 40 comerciantes errantes, 400 cofres de cada aldea, comida de animales (y una gallina en celo con semillas de tomate), tags `c:`, un aldeano granjero real que cosecha y replanta tomates, y un servidor dedicado con un cliente conectado (captura `fase4-servidor-dedicado`).
 - Arte de la fase 3 en `tools/textures/phase3.py` (lo importa y llama `generate.py`; se ejecuta igual, con el mismo comando).

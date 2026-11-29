@@ -30,7 +30,8 @@ public final class ModBlocks {
 	// ---- Fase 2 ----
 	/** Maíz de 2 bloques de alto (ver TallCornBlock). */
 	public static final Block CORN_CROP = register("corn_crop", p -> new TallCornBlock(() -> ModItems.CORN_KERNELS, p), crop());
-	public static final Block CHILI_CROP = register("chili_crop", p -> new ModCropBlock(() -> ModItems.CHILI_SEEDS, p), crop());
+	/** Chile: 20 % más rápido en biomas cálidos (ver ChiliCropBlock). */
+	public static final Block CHILI_CROP = register("chili_crop", p -> new com.bigdragon.cosechaviva.block.ChiliCropBlock(() -> ModItems.CHILI_SEEDS, p), crop());
 	/** Arroz: solo crece con agua a 2 bloques o menos (ver RiceCropBlock). */
 	public static final Block RICE_CROP = register("rice_crop", p -> new RiceCropBlock(() -> ModItems.RICE_SEEDS, p), crop());
 	/** El frijol se planta directamente. */

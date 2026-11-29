@@ -10,7 +10,7 @@ Especificación completa en [docs/ESPECIFICACION.md](docs/ESPECIFICACION.md).
 | 1 | Base, datagen, tomate, cebolla, lechuga, arbusto de fresas, pestaña creativa | **Hecha** |
 | 2 | Maíz (2 bloques), chile, arroz, frijol; parches silvestres; semillas del pasto | **Hecha** |
 | 3 | Ingredientes, comidas y recetas; pizza y pastel de fresa | **Hecha** |
-| 4 | Aldeanos, comerciante errante, cofres, animales, tags `c:`, servidor dedicado | Pendiente |
+| 4 | Aldeanos, comerciante errante, cofres, animales, tags `c:`, servidor dedicado | **Hecha** |
 
 ### Fase 1
 - **Tomate** (8 etapas): maduro suelta 1–3 tomates + 0–2 semillas; sin madurar, 1 semilla.
@@ -43,7 +43,25 @@ Especificación completa en [docs/ESPECIFICACION.md](docs/ESPECIFICACION.md).
   nada (como el pastel vanilla).
 - Compostaje: ingredientes y comidas simples 85 %, comidas elaboradas 100 %.
 
+### Fase 4
+- **Granjero** aprendiz (nivel 2): además de sus 2 ofertas vanilla, vende 2 semillas del mod al azar (1 esmeralda
+  por 8 semillas, 6 cebollas u 8 frijoles).
+- **Comerciante errante**: puede ofrecer fresas (4) o granos de maíz (6) por 1 esmeralda, entre sus ofertas comunes.
+- **Cofres de casas de aldea** (las 5 aldeas): 25 % de traer 1–3 semillas (o cebollas, frijoles, fresas) del mod.
+- **Animales**: las gallinas comen las semillas nuevas (crían y te siguen), los cerdos mazorcas y tomates, los
+  zorros fresas.
+- **Aldeanos granjeros**: recogen las semillas nuevas, cosechan los cultivos maduros y los vuelven a plantar.
+- **Chile**: crece un 20 % más rápido en biomas cálidos (temperatura ≥ 0.95: sabana, desierto, jungla, badlands).
+- **Tags `c:`**: `c:crops/<cultivo>` y `c:seeds/<cultivo>` (dentro de `c:crops` / `c:seeds`), `c:foods` con todo lo
+  comestible y subtags (`foods/fruit`, `foods/vegetable`, `foods/soup`, `foods/edible_when_placed`...), `c:drinks`.
+- Prueba en servidor dedicado con un cliente conectado: está escrita (`Phase4ClientGameTest`), pero se salta hasta
+  que se acepte el EULA de Minecraft en `build/run/clientGameTest/eula.txt` (`eula=true`), que el servidor exige.
+
 ### Decisiones y simplificaciones
+- Un único mixin (`mixin/VillagerTradesMixin`): en 26.3 cada nivel de una profesión usa un solo conjunto de comercios
+  fijado en el código y Fabric no tiene API de comercios; sin él, las semillas solo podían mezclarse con las ofertas
+  vanilla (y a veces no salir). El resto de la fase 4 son datos, tags y eventos de Fabric.
+- Los aldeanos plantan maíz, chile, arroz, etc. pero no el arbusto de fresas (va en pasto, no en tierra de cultivo).
 - Los cultivos tienen una propiedad `wild` (silvestre): solo la ponen los parches del mundo; no cambia el aspecto.
 - El maíz no está en `minecraft:crops` (las abejas y los aldeanos cambian la edad directamente y no crearían la
   mitad de arriba). Los demás cultivos sí.

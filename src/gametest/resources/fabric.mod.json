@@ -8,7 +8,8 @@
 		"fabric-client-gametest": [
 			"com.bigdragon.cosechaviva.test.Phase1ClientGameTest",
 			"com.bigdragon.cosechaviva.test.Phase2ClientGameTest",
-			"com.bigdragon.cosechaviva.test.Phase3ClientGameTest"
+			"com.bigdragon.cosechaviva.test.Phase3ClientGameTest",
+			"com.bigdragon.cosechaviva.test.Phase4ClientGameTest"
 		]
 	},
 	"depends": {
