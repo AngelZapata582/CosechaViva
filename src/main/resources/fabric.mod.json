@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "cosechaviva",
+	"version": "${version}",
+	"name": "Cosecha Viva",
+	"description": "Cultivos nuevos, ingredientes y muchas recetas al estilo vanilla. Uso privado.",
+	"authors": [
+		"Angel"
+	],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/cosechaviva/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.bigdragon.cosechaviva.CosechaViva"
+		],
+		"client": [
+			"com.bigdragon.cosechaviva.CosechaVivaClient"
+		],
+		"fabric-datagen": [
+			"com.bigdragon.cosechaviva.datagen.CosechaVivaDataGenerator"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

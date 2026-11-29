@@ -1,0 +1,13 @@
+{
+  "block.cosechaviva.lettuce_crop": "Lechugas",
+  "block.cosechaviva.onion_crop": "Cebollas",
+  "block.cosechaviva.strawberry_bush": "Arbusto de fresas",
+  "block.cosechaviva.tomato_crop": "Tomatera",
+  "item.cosechaviva.lettuce": "Lechuga",
+  "item.cosechaviva.lettuce_seeds": "Semillas de lechuga",
+  "item.cosechaviva.onion": "Cebolla",
+  "item.cosechaviva.strawberry": "Fresa",
+  "item.cosechaviva.tomato": "Tomate",
+  "item.cosechaviva.tomato_seeds": "Semillas de tomate",
+  "itemGroup.cosechaviva.main": "Cosecha Viva"
+}

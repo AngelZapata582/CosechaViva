@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "cosechaviva-test",
+	"version": "1.0.0",
+	"name": "Cosecha Viva (tests)",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"com.bigdragon.cosechaviva.test.Phase1ClientGameTest"
+		]
+	},
+	"depends": {
+		"cosechaviva": "*"
+	}
+}

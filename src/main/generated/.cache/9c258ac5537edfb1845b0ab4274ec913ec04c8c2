@@ -1,0 +1,5 @@
+// 26.3	-999999999-01-01T00:00:00	Cosecha Viva/Block Loot Tables
+07f5d418f4042e607af07feb56e1015e8a39037c data/cosechaviva/loot_table/blocks/lettuce_crop.json
+390fcfeff47739b90f639cce2b5d85d5db5e3e1c data/cosechaviva/loot_table/blocks/onion_crop.json
+a023b7d3f6a4196c9611152e7d0bf42ef372a925 data/cosechaviva/loot_table/blocks/strawberry_bush.json
+3e363fb13c3cc13ce9e772c4c8450f49ac7ff6ba data/cosechaviva/loot_table/blocks/tomato_crop.json

@@ -1,0 +1,13 @@
+{
+  "block.cosechaviva.lettuce_crop": "Lettuce Plant",
+  "block.cosechaviva.onion_crop": "Onions",
+  "block.cosechaviva.strawberry_bush": "Strawberry Bush",
+  "block.cosechaviva.tomato_crop": "Tomato Plant",
+  "item.cosechaviva.lettuce": "Lettuce",
+  "item.cosechaviva.lettuce_seeds": "Lettuce Seeds",
+  "item.cosechaviva.onion": "Onion",
+  "item.cosechaviva.strawberry": "Strawberry",
+  "item.cosechaviva.tomato": "Tomato",
+  "item.cosechaviva.tomato_seeds": "Tomato Seeds",
+  "itemGroup.cosechaviva.main": "Cosecha Viva"
+}
