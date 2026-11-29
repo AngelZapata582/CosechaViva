@@ -10,6 +10,8 @@ import net.fabricmc.api.ModInitializer;
 import com.bigdragon.cosechaviva.registry.ModBlocks;
 import com.bigdragon.cosechaviva.registry.ModCreativeTabs;
 import com.bigdragon.cosechaviva.registry.ModItems;
+import com.bigdragon.cosechaviva.registry.ModWorldgen;
+import com.bigdragon.cosechaviva.event.LootModifiers;
 
 public class CosechaViva implements ModInitializer {
 	public static final String MOD_ID = "cosechaviva";
@@ -24,5 +26,7 @@ public class CosechaViva implements ModInitializer {
 		ModBlocks.init();
 		ModItems.init();
 		ModCreativeTabs.init();
+		ModWorldgen.init();
+		LootModifiers.init();
 	}
 }

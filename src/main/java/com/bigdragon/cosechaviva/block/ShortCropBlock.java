@@ -50,6 +50,6 @@ public class ShortCropBlock extends ModCropBlock {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(AGE);
+		builder.add(AGE, WILD);
 	}
 }

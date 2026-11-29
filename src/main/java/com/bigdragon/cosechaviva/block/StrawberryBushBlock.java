@@ -13,6 +13,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
@@ -34,7 +35,7 @@ import com.bigdragon.cosechaviva.registry.ModItems;
  * Arbusto de fresas: como el de bayas dulces (4 etapas, se planta en pasto/tierra, clic derecho cosecha sin
  * romperlo y vuelve a la etapa 1), pero no daña ni frena al pasar.
  */
-public class StrawberryBushBlock extends VegetationBlock implements BonemealableBlock {
+public class StrawberryBushBlock extends VegetationBlock implements BonemealableBlock, WildPlant {
 	public static final int MAX_AGE = 3;
 	public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 	private static final VoxelShape SHAPE_SAPLING = Block.column(10.0, 0.0, 8.0);
@@ -99,6 +100,16 @@ public class StrawberryBushBlock extends VegetationBlock implements Bonemealable
 			serverLevel.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, picked));
 		}
 		return InteractionResult.SUCCESS;
+	}
+
+	@Override
+	public boolean placeWild(WorldGenLevel level, BlockPos pos) {
+		BlockState state = this.defaultBlockState().setValue(AGE, MAX_AGE);
+		if (!WildPlant.canReplace(level.getBlockState(pos)) || !state.canSurvive(level, pos)) {
+			return false;
+		}
+		level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+		return true;
 	}
 
 	@Override

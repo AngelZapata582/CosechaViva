@@ -14,8 +14,10 @@ import net.minecraft.world.level.material.PushReaction;
 
 import com.bigdragon.cosechaviva.CosechaViva;
 import com.bigdragon.cosechaviva.block.ModCropBlock;
+import com.bigdragon.cosechaviva.block.RiceCropBlock;
 import com.bigdragon.cosechaviva.block.ShortCropBlock;
 import com.bigdragon.cosechaviva.block.StrawberryBushBlock;
+import com.bigdragon.cosechaviva.block.TallCornBlock;
 
 public final class ModBlocks {
 	// ---- Fase 1 ----
@@ -24,6 +26,15 @@ public final class ModBlocks {
 	public static final Block LETTUCE_CROP = register("lettuce_crop", p -> new ShortCropBlock(() -> ModItems.LETTUCE_SEEDS, p), crop());
 	public static final Block STRAWBERRY_BUSH = register("strawberry_bush", StrawberryBushBlock::new, BlockBehaviour.Properties.of()
 			.mapColor(MapColor.PLANT).randomTicks().noCollision().sound(SoundType.SWEET_BERRY_BUSH).pushReaction(PushReaction.POPPED));
+
+	// ---- Fase 2 ----
+	/** Maíz de 2 bloques de alto (ver TallCornBlock). */
+	public static final Block CORN_CROP = register("corn_crop", p -> new TallCornBlock(() -> ModItems.CORN_KERNELS, p), crop());
+	public static final Block CHILI_CROP = register("chili_crop", p -> new ModCropBlock(() -> ModItems.CHILI_SEEDS, p), crop());
+	/** Arroz: solo crece con agua a 2 bloques o menos (ver RiceCropBlock). */
+	public static final Block RICE_CROP = register("rice_crop", p -> new RiceCropBlock(() -> ModItems.RICE_SEEDS, p), crop());
+	/** El frijol se planta directamente. */
+	public static final Block BEAN_CROP = register("bean_crop", p -> new ModCropBlock(() -> ModItems.BEANS, p), crop());
 
 	private ModBlocks() {
 	}

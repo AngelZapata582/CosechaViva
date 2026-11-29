@@ -28,6 +28,10 @@ public final class ModItems {
 	// ---- Fase 1: semillas ----
 	public static final Item TOMATO_SEEDS = seed("tomato_seeds", ModBlocks.TOMATO_CROP);
 	public static final Item LETTUCE_SEEDS = seed("lettuce_seeds", ModBlocks.LETTUCE_CROP);
+	// ---- Fase 2: semillas ----
+	public static final Item CORN_KERNELS = seed("corn_kernels", ModBlocks.CORN_CROP);
+	public static final Item CHILI_SEEDS = seed("chili_seeds", ModBlocks.CHILI_CROP);
+	public static final Item RICE_SEEDS = seed("rice_seeds", ModBlocks.RICE_CROP);
 
 	// ---- Fase 1: cosechas ----
 	public static final Item TOMATO = register("tomato", Item::new, new Item.Properties().food(ModFoods.TOMATO)
@@ -40,6 +44,19 @@ public final class ModItems {
 	/** La fresa planta el arbusto, como las bayas dulces. */
 	public static final Item STRAWBERRY = register("strawberry", plants(ModBlocks.STRAWBERRY_BUSH), new Item.Properties()
 			.food(ModFoods.STRAWBERRY, ModFoods.FAST).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM), CROPS);
+
+	// ---- Fase 2: cosechas ----
+	/** Mazorca. */
+	public static final Item CORN = register("corn", Item::new, new Item.Properties().food(ModFoods.CORN)
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM), CROPS);
+	public static final Item CHILI = register("chili", Item::new, new Item.Properties().food(ModFoods.CHILI, ModFoods.FAST)
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM), CROPS);
+	/** Arroz crudo: ingrediente, no se come así. */
+	public static final Item RICE = register("rice", Item::new, new Item.Properties()
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM), CROPS);
+	/** Frijoles crudos: se plantan directamente; se comen cocidos (fase 3). */
+	public static final Item BEANS = register("beans", plants(ModBlocks.BEAN_CROP), new Item.Properties()
+			.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM), CROPS);
 
 	private ModItems() {
 	}

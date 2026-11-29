@@ -1,0 +1,5 @@
+{
+  "type": "cosechaviva:wild_crop",
+  "block": "cosechaviva:chili_crop",
+  "near_water": true
+}

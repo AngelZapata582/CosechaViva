@@ -38,6 +38,19 @@ public abstract class ModLanguageProvider extends FabricLanguageProvider {
 		block(l, ModBlocks.ONION_CROP, "Cebollas", "Onions");
 		block(l, ModBlocks.LETTUCE_CROP, "Lechugas", "Lettuce Plant");
 		block(l, ModBlocks.STRAWBERRY_BUSH, "Arbusto de fresas", "Strawberry Bush");
+
+		// ---- Fase 2 ----
+		item(l, ModItems.CORN_KERNELS, "Granos de maíz", "Corn Kernels");
+		item(l, ModItems.CORN, "Mazorca", "Corn Cob");
+		item(l, ModItems.CHILI_SEEDS, "Semillas de chile", "Chili Seeds");
+		item(l, ModItems.CHILI, "Chile", "Chili Pepper");
+		item(l, ModItems.RICE_SEEDS, "Semillas de arroz", "Rice Seeds");
+		item(l, ModItems.RICE, "Arroz", "Rice");
+		item(l, ModItems.BEANS, "Frijoles", "Beans");
+		block(l, ModBlocks.CORN_CROP, "Milpa", "Corn Stalk");
+		block(l, ModBlocks.CHILI_CROP, "Mata de chile", "Chili Plant");
+		block(l, ModBlocks.RICE_CROP, "Arrozal", "Rice Plant");
+		block(l, ModBlocks.BEAN_CROP, "Frijolar", "Bean Plant");
 		return l;
 	}
 

@@ -411,12 +411,285 @@ def seeds(positions: list[tuple[int, int]], ramp: list[Color], rx: float, ry: fl
     return cv
 
 
+def grains(positions: list[tuple[int, int]], ramp: list[Color], w: int, h: int) -> Canvas:
+    """Semillas pequeñas de w x h píxeles: brillo arriba a la izquierda, sombra y borde oscuro abajo a la derecha."""
+    cv = Canvas()
+    for (x, y) in positions:
+        for dx in range(w):
+            for dy in range(h):
+                last_x, last_y = dx == w - 1, dy == h - 1
+                if last_x and last_y:
+                    c = ramp[0]
+                elif dx == 0 and dy == 0:
+                    c = ramp[3]
+                elif last_x or last_y:
+                    c = ramp[1]
+                else:
+                    c = ramp[2]
+                cv.put(x + dx, y + dy, c)
+    return cv
+
+
+def rotated(cx: float, cy: float, ax: float, ay: float, length: float,
+            width: Callable[[float], float]) -> Callable[[float, float], bool]:
+    """Forma alargada a lo largo del eje (ax, ay) normalizado; width(t) es el medio ancho para t en [-1, 1]."""
+    n = math.hypot(ax, ay)
+    ax, ay = ax / n, ay / n
+
+    def fn(x: float, y: float) -> bool:
+        dx, dy = x - cx, y - cy
+        u = dx * ax + dy * ay
+        v = -dx * ay + dy * ax
+        t = u / length
+        return -1 <= t <= 1 and abs(v) <= width(t)
+
+    return fn
+
+
 def item_tomato_seeds() -> Canvas:
     return seeds([(5, 4), (10.5, 3.5), (12, 9), (5.5, 10), (9, 12.5), (8.5, 7.5)], TOMATO_SEED, 1.8, 1.4, 50)
 
 
 def item_lettuce_seeds() -> Canvas:
     return seeds([(5, 4.5), (10, 3.5), (12.5, 9), (4.5, 11), (9, 12), (8, 7.5)], LETTUCE_SEED, 1.1, 2.0, 51)
+
+
+# ---------------------------------------------------------------- fase 2: paletas
+
+CORN_LEAF = tones("#24451a", "#386b23", "#55902f", "#79b443", "#a3d465")
+CORN_YELLOW = tones("#7a5410", "#c08a1c", "#e9bd34", "#f8de69", "#fff3a8")
+HUSK = tones("#3d5a1c", "#668c2c", "#93b84a", "#bfd877")
+TASSEL = tones("#8a6a2a", "#c9a24f", "#ead18a")
+CHILI_RED = tones("#4a0a08", "#8e170f", "#cf2a17", "#f0553a", "#ff9278")
+CHILI_GREEN = tones("#24420f", "#3f6d1a", "#62982b", "#8ec24a")
+CHILI_SEED = tones("#8a7646", "#d2bd82", "#efe2b4", "#fff6d8")
+RICE_LEAF = tones("#2a4d1c", "#3e6e28", "#5c9438", "#82b850")
+RICE_GRAIN = tones("#7d6230", "#b8954e", "#dcc07a", "#f2e0a6")
+RICE_WHITE = tones("#8f8a7e", "#d8d3c6", "#efebe1", "#ffffff")
+BEAN_LEAF = tones("#1f4314", "#2f6420", "#4a8a30", "#6cad44", "#95cf68")
+BEAN_POD = tones("#33521a", "#5a8030", "#82aa4a", "#a9cc6e")
+BEAN_DRY = tones("#5a3f1c", "#8d6a34", "#b8935a")
+BEAN_SEED = tones("#2e0f0c", "#5c1f17", "#8a3324", "#b8573f", "#d98a6e")
+FLOWER_PURPLE = tones("#5b2a78", "#9a5cc0", "#d0a8ea")
+
+
+# ---------------------------------------------------------------- fase 2: cultivos
+
+def corn_leaf(cv: Canvas, x: int, y: int, side: int, length: int) -> None:
+    """Hoja larga de maíz que sale del tallo en diagonal y se curva hacia abajo."""
+    for k in range(1, length + 1):
+        # Sube la primera mitad y baja la segunda.
+        yy = y + (-k // 2 if k <= length // 2 else -(length // 4) + (k - length // 2) // 2)
+        cv.put_if_empty(x + side * k, yy, CORN_LEAF[2] if k < length else CORN_LEAF[3])
+        if k <= 2:
+            cv.put_if_empty(x + side * k, yy + 1, CORN_LEAF[1])
+
+
+def corn_stalk(cv: Canvas, x: int, y_bottom: int, height: int, leaves: bool = True, leaf_len: int = 4) -> None:
+    for i in range(height):
+        y = y_bottom - i
+        cv.put(x, y, CORN_LEAF[1] if i % 4 else CORN_LEAF[0])
+        cv.put(x + 1, y, CORN_LEAF[2])
+        if leaves and i % 4 == 2 and i < height - 1:
+            side = 1 if (i // 4) % 2 == 0 else -1
+            corn_leaf(cv, x if side < 0 else x + 1, y, side, leaf_len)
+
+
+def corn_cob(cv: Canvas, x: int, y: int, ripe: bool) -> None:
+    """Mazorca pegada al tallo: 2x4 con hojas (totomoxtle) y, madura, granos amarillos asomando."""
+    for dy in range(4):
+        cv.put(x, y + dy, HUSK[2] if dy < 3 else HUSK[1])
+        cv.put(x + 1, y + dy, HUSK[1] if dy < 3 else HUSK[0])
+    if ripe:
+        cv.put(x, y, CORN_YELLOW[3])
+        cv.put(x + 1, y, CORN_YELLOW[2])
+        cv.put(x, y + 1, CORN_YELLOW[2])
+        cv.put(x, y - 1, TASSEL[1])
+    else:
+        cv.put(x, y - 1, TASSEL[2])
+
+
+def corn_bottom(stage: int) -> Canvas:
+    cv = Canvas()
+    if stage < 4:
+        h = [3, 6, 10, 14][stage]
+        for x in (3, 10):
+            corn_stalk(cv, x, 15, h, leaves=stage > 0, leaf_len=2 + stage)
+        return cv
+    for x in (3, 10):
+        corn_stalk(cv, x, 15, 16, leaf_len=4)
+    if stage >= 6:
+        corn_cob(cv, 5, 5, stage == 7)
+        corn_cob(cv, 8, 7, stage == 7)
+    return cv
+
+
+def corn_top(stage: int) -> Canvas:
+    cv = Canvas()
+    h = {4: 5, 5: 9, 6: 12, 7: 13}[stage]
+    for x in (3, 10):
+        corn_stalk(cv, x, 15, h, leaf_len=3 if stage < 6 else 4)
+        if stage >= 6:
+            # Espiga (flor masculina) arriba.
+            top = 15 - h
+            for dx, dy in ((0, 0), (1, 0), (-1, 1), (2, 1), (0, -1), (1, -1), (-2, 2), (3, 2)):
+                cv.put(x + dx, top + dy, TASSEL[2] if dy <= 0 else TASSEL[1])
+    if stage == 7:
+        corn_cob(cv, 5, 11, True)
+    return cv
+
+
+def chili_stage(stage: int) -> Canvas:
+    cv = Canvas()
+    rng = random.Random(5000 + stage)
+    heights = [2, 4, 5, 7, 8, 10, 11, 11]
+    stalks = []
+    for i, x in enumerate((4, 11)):
+        hh = max(2, heights[stage] - i)
+        stalks.append(stalk(cv, rng, x, hh, STEM, LEAF, leaf_every=2, leaf_len=2 if stage < 4 else 3, sway=0.15))
+    if stage == 5:
+        for pts in stalks:
+            for (x, y) in pts[3::3]:
+                cv.put(x + 1, y, FLOWER_WHITE[2])
+                cv.put(x - 1, y + 1, FLOWER_WHITE[1])
+    elif stage >= 6:
+        ramp = CHILI_GREEN if stage == 6 else CHILI_RED
+        for pts in stalks:
+            for j, (x, y) in enumerate(pts[3::2]):
+                side = 1 if j % 2 == 0 else -1
+                fx = x + side
+                # Chile colgando: 1 de ancho, 3 de alto, con la punta curva.
+                cv.put(fx, y, STEM[2])
+                cv.put(fx, y + 1, ramp[2])
+                cv.put(fx, y + 2, ramp[1])
+                cv.put(fx + side, y + 3, ramp[0])
+    return cv
+
+
+def rice_stage(stage: int) -> Canvas:
+    cv = Canvas()
+    rng = random.Random(6000 + stage)
+    heights = [2, 4, 6, 8, 10, 12, 13, 13]
+    for x in (1, 3, 5, 7, 9, 11, 13, 14):
+        h = max(1, heights[stage] - rng.randint(0, 2))
+        lean = rng.choice((-1, 1))
+        for k in range(h):
+            xx = x + (lean if k > h - 3 and h > 5 else 0)
+            cv.put(xx, 15 - k, RICE_LEAF[1] if k % 3 == 0 else RICE_LEAF[2])
+        cv.put(x + (lean if h > 5 else 0), 15 - h, RICE_LEAF[3])
+        if stage >= 5:
+            # Panoja que cuelga hacia un lado.
+            ramp = {5: [RICE_LEAF[2], RICE_LEAF[3]], 6: [HUSK[2], HUSK[3]], 7: [RICE_GRAIN[2], RICE_GRAIN[3]]}[stage]
+            tx, ty = x + lean, 15 - h
+            for d in range(1, 4):
+                cv.put(tx + lean * (d // 2), ty + d, ramp[d % 2])
+    return cv
+
+
+def bean_stage(stage: int) -> Canvas:
+    cv = Canvas()
+    rng = random.Random(7000 + stage)
+    heights = [2, 4, 6, 8, 10, 12, 13, 13]
+    stalks = []
+    for i, x in enumerate((3, 8, 12)):
+        hh = max(2, heights[stage] - (i % 2) * 2)
+        pts = stalk(cv, rng, x, hh, STEM, BEAN_LEAF, leaf_every=2, leaf_len=2, sway=0.35)
+        stalks.append(pts)
+        # Hojas en forma de corazón (bloques de 2x2) en algunos nudos.
+        for j, (px, py) in enumerate(pts[2::3]):
+            side = 1 if (j + i) % 2 == 0 else -2
+            for dx, dy, c in ((0, 0, BEAN_LEAF[3]), (1, 0, BEAN_LEAF[2]), (0, 1, BEAN_LEAF[2]), (1, 1, BEAN_LEAF[1])):
+                cv.put_if_empty(px + side + dx, py + dy, c)
+    if stage == 5:
+        for pts in stalks:
+            for (x, y) in pts[4::4]:
+                cv.put(x + 1, y, FLOWER_PURPLE[2])
+                cv.put(x + 1, y + 1, FLOWER_PURPLE[1])
+    elif stage >= 6:
+        ramp = BEAN_POD if stage == 6 else BEAN_DRY
+        for pts in stalks:
+            for j, (x, y) in enumerate(pts[3::3]):
+                fx = x + (1 if j % 2 == 0 else -1)
+                for d in range(3):
+                    cv.put(fx, y + d, ramp[2] if d == 0 else ramp[1])
+                cv.put(fx, y + 3, ramp[0])
+    return cv
+
+
+# ---------------------------------------------------------------- fase 2: ítems
+
+def item_corn() -> Canvas:
+    """Mazorca en diagonal (abajo-izquierda a arriba-derecha) con las hojas abiertas en la base."""
+    cv = Canvas()
+    shape = rotated(8.6, 7.4, 1, -1, 6.6, lambda t: 2.7 * (1 - max(0.0, t) ** 2 * 0.55))
+    body = mask_of(shape)
+    for (x, y) in body:
+        if edge(body, (x, y)):
+            cv.put(x, y, CORN_YELLOW[0])
+            continue
+        # Granos en hileras diagonales: claro / medio, con sombra hacia abajo a la derecha.
+        v = (x - 8.6) + (y - 7.4)
+        base = 3 if v < -0.5 else (2 if v < 1.5 else 1)
+        cv.put(x, y, CORN_YELLOW[base + 1] if (x + y) % 2 == 0 and base < 3 else CORN_YELLOW[base])
+    # Hojas (totomoxtle) abiertas abajo a la izquierda, por encima del cuerpo.
+    husk = [(1, 15, 0), (2, 14, 1), (3, 13, 2), (4, 12, 2), (1, 13, 1), (2, 12, 2), (1, 11, 2), (0, 12, 0),
+            (3, 15, 1), (4, 14, 2), (5, 13, 3), (6, 14, 1), (5, 15, 0), (2, 15, 1), (3, 14, 2), (0, 14, 0),
+            (2, 10, 3), (6, 12, 2)]
+    for x, y, i in husk:
+        cv.put(x, y, HUSK[i])
+    cv.put(14, 1, TASSEL[2])
+    cv.put(13, 2, TASSEL[1])
+    return cv
+
+
+def item_corn_kernels() -> Canvas:
+    return grains([(3, 4), (9, 2), (12, 7), (6, 8), (3, 12), (9, 12), (12, 13)], CORN_YELLOW, 2, 2)
+
+
+def item_chili() -> Canvas:
+    """Chile alargado y algo curvo: tallo arriba a la derecha, punta abajo a la izquierda."""
+    cv = Canvas()
+    shape = rotated(7.0, 9.0, 1, -1.25, 6.4, lambda t: 2.3 * ((1 + t) / 2) ** 0.6 + 0.15)
+    body = mask_of(shape)
+    shade(cv, body, CHILI_RED, 7.0, 8.0, 4.5, 4.5)
+    for x, y, c in ((12, 1, STEM[1]), (12, 2, STEM[2]), (13, 1, STEM[2]), (10, 3, LEAF[3]), (11, 3, LEAF[2]),
+                    (12, 3, LEAF[1]), (11, 4, LEAF[1]), (13, 4, LEAF[0]), (9, 3, LEAF[2])):
+        cv.put(x, y, c)
+    return cv
+
+
+def item_chili_seeds() -> Canvas:
+    return grains([(3, 4), (9, 3), (12, 8), (6, 8), (3, 12), (9, 12), (12, 13)], CHILI_SEED, 2, 2)
+
+
+def item_rice() -> Canvas:
+    """Montoncito de granos de arroz blancos."""
+    cv = Canvas()
+    rng = random.Random(54)
+    m = mask_of(lambda x, y: y > 6 and ((x - 8) / 6.5) ** 2 + ((y - 13.5) / 7) ** 2 <= 1 and y < 15)
+    shade(cv, m, RICE_WHITE, 8, 10, 6, 5, highlight=False)
+    for (x, y) in m:
+        if not edge(m, (x, y)) and rng.random() < 0.25:
+            cv.put(x, y, RICE_WHITE[1])
+    # Granos sueltos.
+    for x, y in ((2, 14), (13, 14), (3, 12)):
+        cv.put(x, y, RICE_WHITE[2])
+    return cv
+
+
+def item_rice_seeds() -> Canvas:
+    return grains([(3, 3), (9, 2), (12, 7), (6, 7), (3, 11), (9, 11), (13, 12)], RICE_GRAIN, 2, 3)
+
+
+def item_beans() -> Canvas:
+    """Tres frijoles rojizos en forma de riñón."""
+    cv = Canvas()
+    for cx, cy in ((5.5, 5.5), (10.5, 7.5), (6.5, 11.5)):
+        m = mask_of(ellipse(cx, cy, 3.2, 2.2))
+        # Muesca del riñón.
+        m.discard((int(cx), int(cy + 1.6)))
+        shade(cv, m, BEAN_SEED, cx, cy, 3.2, 2.2)
+    return cv
 
 
 # ---------------------------------------------------------------- principal
@@ -428,8 +701,22 @@ def main() -> None:
         onion_stage(s).save(BLOCK / f"onion_crop_stage{s}.png")
         lettuce_stage(s).save(BLOCK / f"lettuce_crop_stage{s}.png")
         strawberry_stage(s).save(BLOCK / f"strawberry_bush_stage{s}.png")
+    for s in range(8):
+        corn_bottom(s).save(BLOCK / f"corn_crop_stage{s}_bottom.png")
+        if s >= 4:
+            corn_top(s).save(BLOCK / f"corn_crop_stage{s}_top.png")
+        chili_stage(s).save(BLOCK / f"chili_crop_stage{s}.png")
+        rice_stage(s).save(BLOCK / f"rice_crop_stage{s}.png")
+        bean_stage(s).save(BLOCK / f"bean_crop_stage{s}.png")
 
     items = {
+        "corn": item_corn,
+        "corn_kernels": item_corn_kernels,
+        "chili": item_chili,
+        "chili_seeds": item_chili_seeds,
+        "rice": item_rice,
+        "rice_seeds": item_rice_seeds,
+        "beans": item_beans,
         "tomato": item_tomato,
         "tomato_seeds": item_tomato_seeds,
         "onion": item_onion,

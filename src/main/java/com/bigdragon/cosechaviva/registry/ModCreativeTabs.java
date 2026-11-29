@@ -1,6 +1,7 @@
 package com.bigdragon.cosechaviva.registry;
 
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -24,6 +25,7 @@ public final class ModCreativeTabs {
 	// En 26.3 las claves de las pestañas vanilla son privadas en CreativeModeTabs.
 	private static final ResourceKey<CreativeModeTab> FOOD_AND_DRINKS = vanilla("food_and_drinks");
 	private static final ResourceKey<CreativeModeTab> NATURAL_BLOCKS = vanilla("natural_blocks");
+	private static final ResourceKey<CreativeModeTab> INGREDIENTS = vanilla("ingredients");
 
 	private ModCreativeTabs() {
 	}
@@ -42,7 +44,14 @@ public final class ModCreativeTabs {
 		// Semillas junto a las vanilla (Naturales); cosechas comestibles junto a las bayas (Comida y bebida).
 		CreativeModeTabEvents.modifyOutputEvent(NATURAL_BLOCKS).register(output ->
 				output.insertAfter(Items.TORCHFLOWER_SEEDS, ModItems.seeds().toArray(new Item[0])));
+		// Cosechas comestibles junto a las bayas; las que no se comen crudas (arroz, frijoles) en Ingredientes.
 		CreativeModeTabEvents.modifyOutputEvent(FOOD_AND_DRINKS).register(output ->
-				output.insertAfter(Items.GLOW_BERRIES, ModItems.crops().toArray(new Item[0])));
+				output.insertAfter(Items.GLOW_BERRIES, ModItems.crops().stream().filter(ModCreativeTabs::edible).toArray(Item[]::new)));
+		CreativeModeTabEvents.modifyOutputEvent(INGREDIENTS).register(output ->
+				output.insertAfter(Items.WHEAT, ModItems.crops().stream().filter(i -> !edible(i)).toArray(Item[]::new)));
+	}
+
+	private static boolean edible(Item item) {
+		return item.components().has(DataComponents.FOOD);
 	}
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "cosechaviva:block/corn_crop_stage5_top"
+  }
+}

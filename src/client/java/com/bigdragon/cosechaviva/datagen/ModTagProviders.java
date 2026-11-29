@@ -30,7 +30,9 @@ public final class ModTagProviders {
 		@Override
 		protected void addTags(HolderLookup.Provider registries) {
 			// minecraft:crops: las abejas los polinizan, los mantienen la tierra de cultivo, etc.
-			builder(BlockTags.CROPS).add(key(ModBlocks.TOMATO_CROP), key(ModBlocks.ONION_CROP), key(ModBlocks.LETTUCE_CROP));
+			// El maíz no: abejas y aldeanos cambian la edad directamente y no sabrían crear la mitad de arriba.
+			builder(BlockTags.CROPS).add(key(ModBlocks.TOMATO_CROP), key(ModBlocks.ONION_CROP), key(ModBlocks.LETTUCE_CROP),
+					key(ModBlocks.CHILI_CROP), key(ModBlocks.RICE_CROP), key(ModBlocks.BEAN_CROP));
 			// Las abejas también hacen crecer el arbusto de fresas, como el de bayas dulces.
 			builder(BlockTags.BEE_GROWABLES).add(key(ModBlocks.STRAWBERRY_BUSH));
 		}

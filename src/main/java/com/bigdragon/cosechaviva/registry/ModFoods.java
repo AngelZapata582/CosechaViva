@@ -19,6 +19,9 @@ public final class ModFoods {
 	public static final FoodProperties LETTUCE = food(1, 0.3F);
 	/** Se come rápido ({@link #FAST}). */
 	public static final FoodProperties STRAWBERRY = food(2, 0.2F);
+	/** Se come rápido ({@link #FAST}). */
+	public static final FoodProperties CHILI = food(1, 0.1F);
+	public static final FoodProperties CORN = food(2, 0.3F);
 
 	private ModFoods() {
 	}

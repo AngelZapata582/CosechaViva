@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "cosechaviva:block/chili_crop_stage4"
+  }
+}

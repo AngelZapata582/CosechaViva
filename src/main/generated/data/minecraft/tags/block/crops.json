@@ -2,6 +2,9 @@
   "values": [
     "cosechaviva:tomato_crop",
     "cosechaviva:onion_crop",
-    "cosechaviva:lettuce_crop"
+    "cosechaviva:lettuce_crop",
+    "cosechaviva:chili_crop",
+    "cosechaviva:rice_crop",
+    "cosechaviva:bean_crop"
   ]
 }

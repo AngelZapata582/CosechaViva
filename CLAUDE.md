@@ -23,6 +23,11 @@ Mod privado de Fabric de comida: cultivos nuevos, ingredientes y recetas al esti
 - Datagen de modelos: `BlockModelGenerators.createCropBlock(block, AGE_n, etapas...)` y `createCrossBlock(block, PlantType, prop, etapas...)` son accesibles (access wideners de Fabric) y ya registran el ítem plano de `block.asItem()`. `ItemModelGenerators.generateFlatItem(item, ModelTemplates.FLAT_ITEM)`.
 - Tags en datagen: el appender pide `ResourceKey`: `BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow()` (`builtInRegistryHolder` está obsoleto).
 - Pestañas vanilla: sus claves son privadas; `ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.withDefaultNamespace("food_and_drinks"))` y `CreativeModeTabEvents.modifyOutputEvent(key)`.
+- **Worldgen 26.3**: ya no hay `ConfiguredFeature`; los features son registros (`Registries.FEATURE`) cuyo valor lleva su configuración (`record ... implements Feature` con `codec()`; los tipos se registran en `BuiltInRegistries.FEATURE_TYPE`). Los parches tampoco usan `random_patch`: el placed feature repite el feature con `CountPlacement` + `OffsetPlacement.ofTriangle`. Ver `registry/ModWorldgen` y `worldgen/WildCropFeature`.
+- Datagen de worldgen: `DataGeneratorEntrypoint.buildRegistry` (bootstrap de `FEATURE` y `PLACED_FEATURE`) + `FabricDynamicRegistryProvider` con `entries.addAll(...)` (solo escribe los del mod).
+- Biomas: `BiomeModifications.addFeature(BiomeSelectors.includeByKey(...), VEGETAL_DECORATION, placedKey)`.
+- Durante la generación del mundo no hay luz calculada: `CropBlock.canSurvive` fallaría; los silvestres comprueban solo el suelo.
+- Loot de bloques vanilla: `LootTableEvents.MODIFY` + `Blocks.X.getLootTable()`.
 - Comercios de aldeanos: en datos (ver `../pueblovivo/CLAUDE.md`, `trade_set`).
 - Código fuente de referencia: descompilar `~/.gradle/caches/fabric-loom/26.3/minecraft-merged.jar` con Vineflower (`~/.gradle/caches/modules-2/.../vineflower-1.12.0.jar`).
 
@@ -31,3 +36,4 @@ Mod privado de Fabric de comida: cultivos nuevos, ingredientes y recetas al esti
 
 ## Pruebas
 - `./gradlew runClientGameTest`: `Phase1ClientGameTest` (plantar con el ítem y no en suelo incorrecto, crecer con `random_tick_speed`, polvo de hueso, rangos de drops, cosecha y no-daño del arbusto de fresas, compostaje) y capturas `cosecha-*`.
+- `Phase2ClientGameTest`: plantar, crecer (arroz lejos del agua no crece), maíz (polvo de hueso por arriba, tope de piedra, romper por arriba suelta una vez), drops, semillas del pasto (3000 tiradas), cada feature silvestre y su presencia en los biomas, y un recorrido por 7 biomas reales generando chunks para encontrar cada cultivo silvestre. Capturas `fase2-*`.

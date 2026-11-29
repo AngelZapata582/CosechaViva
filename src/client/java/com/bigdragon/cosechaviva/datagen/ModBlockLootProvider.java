@@ -10,6 +10,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -25,6 +26,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 
 import com.bigdragon.cosechaviva.block.ShortCropBlock;
 import com.bigdragon.cosechaviva.block.StrawberryBushBlock;
+import com.bigdragon.cosechaviva.block.TallCornBlock;
 import com.bigdragon.cosechaviva.registry.ModBlocks;
 import com.bigdragon.cosechaviva.registry.ModItems;
 
@@ -48,6 +50,20 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 		// Cebolla (se planta ella misma): 1–3 cebollas.
 		add(ModBlocks.ONION_CROP, crop(ModBlocks.ONION_CROP, ShortCropBlock.AGE, 3,
 				ModItems.ONION, 1, 3, null, 0, 0));
+		// Chile: 1–3 chiles + 0–1 semilla.
+		add(ModBlocks.CHILI_CROP, crop(ModBlocks.CHILI_CROP, CropBlock.AGE, 7,
+				ModItems.CHILI, 1, 3, ModItems.CHILI_SEEDS, 0, 1));
+		// Arroz: 1–2 arroz + 0–2 semillas.
+		add(ModBlocks.RICE_CROP, crop(ModBlocks.RICE_CROP, CropBlock.AGE, 7,
+				ModItems.RICE, 1, 2, ModItems.RICE_SEEDS, 0, 2));
+		// Frijol (se planta él mismo): 2–4 frijoles.
+		add(ModBlocks.BEAN_CROP, crop(ModBlocks.BEAN_CROP, CropBlock.AGE, 7,
+				ModItems.BEANS, 2, 4, null, 0, 0));
+		// Maíz: 1–2 mazorcas + 0–2 granos. Solo la mitad de abajo tiene loot (romper la de arriba rompe la de abajo).
+		add(ModBlocks.CORN_CROP, cropWhen(ModBlocks.CORN_CROP, CropBlock.AGE, 7,
+				ModItems.CORN, 1, 2, ModItems.CORN_KERNELS, 0, 2,
+				MatchBlock.blockMatches(this.blocks, ModBlocks.CORN_CROP,
+						StatePropertiesPredicate.Builder.properties().hasProperty(TallCornBlock.HALF, DoubleBlockHalf.LOWER))));
 		// Arbusto de fresas: roto maduro, 1–3 fresas; en la etapa 2, 1. Lo normal es cosecharlo con clic derecho.
 		add(ModBlocks.STRAWBERRY_BUSH, applyExplosionDecay(ModBlocks.STRAWBERRY_BUSH, LootTable.lootTable()
 				.withPool(LootPool.lootPool()
@@ -66,21 +82,33 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 	 */
 	private LootTable.Builder crop(Block block, IntegerProperty age, int maxAge, Item crop, int cropMin, int cropMax,
 			Item seed, int seedMin, int seedMax) {
+		return cropWhen(block, age, maxAge, crop, cropMin, cropMax, seed, seedMin, seedMax, null);
+	}
+
+	/** Como {@link #crop}, pero todos los pools exigen además {@code only} (si no es null). */
+	private LootTable.Builder cropWhen(Block block, IntegerProperty age, int maxAge, Item crop, int cropMin, int cropMax,
+			Item seed, int seedMin, int seedMax, LootItemCondition.Builder only) {
 		LootItemCondition.Builder mature = atAge(block, age, maxAge);
 		Item planted = seed != null ? seed : crop;
-		LootTable.Builder table = LootTable.lootTable()
-				.withPool(LootPool.lootPool()
-						.add(LootItem.lootTableItem(planted).when(mature.invert())))
-				.withPool(LootPool.lootPool()
-						.when(mature)
-						.add(LootItem.lootTableItem(crop)
-								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(cropMin, cropMax)))
-								.apply(ApplyBonusCount.addUniformBonusCount(fortune()))));
-		if (seed != null) {
-			table.withPool(LootPool.lootPool()
-					.when(mature)
-					.add(LootItem.lootTableItem(seed)
-							.apply(SetItemCountFunction.setCount(ContextIntProviders.between(seedMin, seedMax)))));
+		LootPool.Builder immaturePool = LootPool.lootPool()
+				.add(LootItem.lootTableItem(planted).when(mature.invert()));
+		LootPool.Builder cropPool = LootPool.lootPool()
+				.when(mature)
+				.add(LootItem.lootTableItem(crop)
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(cropMin, cropMax)))
+						.apply(ApplyBonusCount.addUniformBonusCount(fortune())));
+		LootPool.Builder seedPool = seed == null ? null : LootPool.lootPool()
+				.when(mature)
+				.add(LootItem.lootTableItem(seed)
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(seedMin, seedMax))));
+		LootTable.Builder table = LootTable.lootTable();
+		for (LootPool.Builder pool : java.util.Arrays.asList(immaturePool, cropPool, seedPool)) {
+			if (pool != null) {
+				if (only != null) {
+					pool.when(only);
+				}
+				table.withPool(pool);
+			}
 		}
 		return applyExplosionDecay(block, table);
 	}
