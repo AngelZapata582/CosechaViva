@@ -1,0 +1,10 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "minecraft:milk_bucket"
+  ],
+  "result": {
+    "count": 3,
+    "id": "cosechaviva:cheese"
+  }
+}

@@ -7,7 +7,8 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"com.bigdragon.cosechaviva.test.Phase1ClientGameTest",
-			"com.bigdragon.cosechaviva.test.Phase2ClientGameTest"
+			"com.bigdragon.cosechaviva.test.Phase2ClientGameTest",
+			"com.bigdragon.cosechaviva.test.Phase3ClientGameTest"
 		]
 	},
 	"depends": {

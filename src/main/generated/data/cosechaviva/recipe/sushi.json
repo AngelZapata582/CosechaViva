@@ -1,0 +1,12 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "cosechaviva:cooked_rice",
+    "minecraft:dried_kelp",
+    "minecraft:salmon"
+  ],
+  "result": {
+    "count": 3,
+    "id": "cosechaviva:sushi"
+  }
+}

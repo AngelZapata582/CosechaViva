@@ -1,0 +1,10 @@
+{
+  "parent": "cosechaviva:block/template_pizza_slice4",
+  "textures": {
+    "bottom": "cosechaviva:block/pizza_bottom",
+    "inside": "cosechaviva:block/pizza_inner",
+    "particle": "cosechaviva:block/pizza_side",
+    "side": "cosechaviva:block/pizza_side",
+    "top": "cosechaviva:block/pizza_top"
+  }
+}

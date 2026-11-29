@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "bites=0": {
+      "model": "cosechaviva:block/pizza"
+    },
+    "bites=1": {
+      "model": "cosechaviva:block/pizza_slice1"
+    },
+    "bites=2": {
+      "model": "cosechaviva:block/pizza_slice2"
+    },
+    "bites=3": {
+      "model": "cosechaviva:block/pizza_slice3"
+    },
+    "bites=4": {
+      "model": "cosechaviva:block/pizza_slice4"
+    },
+    "bites=5": {
+      "model": "cosechaviva:block/pizza_slice5"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "cosechaviva:corn_kernels",
+    "cosechaviva:corn_kernels",
+    "cosechaviva:corn_kernels",
+    "cosechaviva:corn_kernels",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "cosechaviva:raw_popcorn"
+  }
+}

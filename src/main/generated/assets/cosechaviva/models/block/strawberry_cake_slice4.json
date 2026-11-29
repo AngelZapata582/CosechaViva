@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/cake_slice4",
+  "textures": {
+    "bottom": "cosechaviva:block/strawberry_cake_bottom",
+    "inside": "cosechaviva:block/strawberry_cake_inner",
+    "particle": "cosechaviva:block/strawberry_cake_side",
+    "side": "cosechaviva:block/strawberry_cake_side",
+    "top": "cosechaviva:block/strawberry_cake_top"
+  }
+}

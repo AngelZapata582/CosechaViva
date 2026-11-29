@@ -1,0 +1,12 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "cosechaviva:tortilla",
+    "minecraft:cooked_chicken",
+    "cosechaviva:lettuce",
+    "cosechaviva:tomato"
+  ],
+  "result": {
+    "id": "cosechaviva:chicken_taco"
+  }
+}

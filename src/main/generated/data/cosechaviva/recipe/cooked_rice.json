@@ -1,0 +1,20 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "cosechaviva:rice",
+    "cosechaviva:rice",
+    "minecraft:bowl",
+    {
+      "fabric:type": "fabric:components",
+      "base": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:water"
+        }
+      }
+    }
+  ],
+  "result": {
+    "id": "cosechaviva:cooked_rice"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "minecraft:bread",
+    "minecraft:cooked_beef",
+    "cosechaviva:lettuce",
+    "cosechaviva:tomato",
+    "cosechaviva:cheese"
+  ],
+  "result": {
+    "id": "cosechaviva:burger"
+  }
+}

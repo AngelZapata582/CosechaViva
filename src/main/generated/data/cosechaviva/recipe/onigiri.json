@@ -1,0 +1,10 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "cosechaviva:cooked_rice",
+    "minecraft:dried_kelp"
+  ],
+  "result": {
+    "id": "cosechaviva:onigiri"
+  }
+}

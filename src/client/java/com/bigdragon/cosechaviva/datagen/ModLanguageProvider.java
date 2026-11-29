@@ -51,6 +51,45 @@ public abstract class ModLanguageProvider extends FabricLanguageProvider {
 		block(l, ModBlocks.CHILI_CROP, "Mata de chile", "Chili Plant");
 		block(l, ModBlocks.RICE_CROP, "Arrozal", "Rice Plant");
 		block(l, ModBlocks.BEAN_CROP, "Frijolar", "Bean Plant");
+
+		// ---- Fase 3: ingredientes ----
+		item(l, ModItems.CORN_DOUGH, "Masa de maíz", "Corn Dough");
+		item(l, ModItems.TORTILLA, "Tortilla", "Tortilla");
+		item(l, ModItems.CORN_HUSK, "Hoja de maíz", "Corn Husk");
+		item(l, ModItems.CHEESE, "Queso", "Cheese");
+		item(l, ModItems.FLOUR_DOUGH, "Masa de harina", "Flour Dough");
+		item(l, ModItems.RED_SALSA, "Salsa roja", "Red Salsa");
+		item(l, ModItems.COOKED_RICE, "Arroz cocido", "Cooked Rice");
+		item(l, ModItems.COOKED_BEANS, "Frijoles cocidos", "Cooked Beans");
+		item(l, ModItems.CHOPPED_STEAK, "Carne asada picada", "Chopped Steak");
+		item(l, ModItems.RAW_POPCORN, "Tazón de granos de maíz", "Bowl of Corn Kernels");
+		item(l, ModItems.RAW_QUESADILLA, "Quesadilla cruda", "Raw Quesadilla");
+		item(l, ModItems.RAW_TAMALE, "Tamal crudo", "Raw Tamale");
+		item(l, ModItems.RAW_STUFFED_CHILI, "Chile relleno crudo", "Raw Stuffed Chili");
+		item(l, ModItems.RAW_PIZZA, "Pizza cruda", "Raw Pizza");
+		// ---- Fase 3: comidas ----
+		item(l, ModItems.ROASTED_CORN, "Elote asado", "Roasted Corn");
+		item(l, ModItems.POPCORN, "Palomitas", "Popcorn");
+		item(l, ModItems.ROASTED_TOMATO, "Tomate asado", "Roasted Tomato");
+		item(l, ModItems.TACO_ASADA, "Taco de asada", "Steak Taco");
+		item(l, ModItems.CHICKEN_TACO, "Taco de pollo", "Chicken Taco");
+		item(l, ModItems.QUESADILLA, "Quesadilla", "Quesadilla");
+		item(l, ModItems.TAMALE, "Tamal", "Tamale");
+		item(l, ModItems.POZOLE, "Pozole", "Pozole");
+		item(l, ModItems.STUFFED_CHILI, "Chile relleno", "Stuffed Chili");
+		item(l, ModItems.RICE_AND_BEANS, "Frijoles con arroz", "Rice and Beans");
+		item(l, ModItems.STRAWBERRY_WATER, "Agua de fresa", "Strawberry Water");
+		item(l, ModItems.SALAD, "Ensalada", "Salad");
+		item(l, ModItems.TOMATO_SOUP, "Sopa de tomate", "Tomato Soup");
+		item(l, ModItems.BURGER, "Hamburguesa", "Burger");
+		item(l, ModItems.CHICKEN_SANDWICH, "Sándwich de pollo", "Chicken Sandwich");
+		item(l, ModItems.ONIGIRI, "Onigiri", "Onigiri");
+		item(l, ModItems.SUSHI, "Sushi", "Sushi");
+		item(l, ModItems.CHICKEN_RICE, "Arroz con pollo", "Chicken and Rice");
+		item(l, ModItems.STRAWBERRY_JAM, "Mermelada de fresa", "Strawberry Jam");
+		item(l, ModItems.JAM_BREAD, "Pan con mermelada", "Bread with Jam");
+		block(l, ModBlocks.PIZZA, "Pizza", "Pizza");
+		block(l, ModBlocks.STRAWBERRY_CAKE, "Pastel de fresa", "Strawberry Cake");
 		return l;
 	}
 

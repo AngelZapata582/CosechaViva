@@ -1,0 +1,10 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "cosechaviva:tortilla",
+    "cosechaviva:cheese"
+  ],
+  "result": {
+    "id": "cosechaviva:raw_quesadilla"
+  }
+}

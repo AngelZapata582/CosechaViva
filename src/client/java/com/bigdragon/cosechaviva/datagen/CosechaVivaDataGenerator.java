@@ -24,6 +24,7 @@ public class CosechaVivaDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModLanguageProvider.Spanish::new);
 		pack.addProvider(ModLanguageProvider.English::new);
 		pack.addProvider(WorldgenProvider::new);
+		pack.addProvider(ModRecipeProvider::new);
 	}
 
 	@Override

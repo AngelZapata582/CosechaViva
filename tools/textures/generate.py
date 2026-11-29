@@ -727,6 +727,10 @@ def main() -> None:
     for name, fn in items.items():
         fn().save(ITEM / f"{name}.png")
 
+    # Fase 3: ingredientes, comidas, pizza y pastel (tools/textures/phase3.py).
+    import phase3
+    phase3.generate_all()
+
     # Ícono del mod: el tomate a 128x128, sin suavizado.
     icon = item_tomato().img.resize((128, 128), Image.NEAREST)
     (ASSETS / "icon.png").parent.mkdir(parents=True, exist_ok=True)

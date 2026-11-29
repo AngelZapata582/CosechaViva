@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredient": "cosechaviva:raw_stuffed_chili",
+  "result": {
+    "id": "cosechaviva:stuffed_chili"
+  }
+}

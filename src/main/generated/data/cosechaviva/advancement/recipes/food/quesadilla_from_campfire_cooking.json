@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_quesadilla": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cosechaviva:raw_quesadilla"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "cosechaviva:quesadilla_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_quesadilla"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cosechaviva:quesadilla_from_campfire_cooking"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "cosechaviva:cooked_rice",
+    "minecraft:cooked_chicken",
+    "cosechaviva:onion"
+  ],
+  "result": {
+    "id": "cosechaviva:chicken_rice"
+  }
+}

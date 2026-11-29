@@ -1,0 +1,10 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "cosechaviva:cooked_rice",
+    "cosechaviva:cooked_beans"
+  ],
+  "result": {
+    "id": "cosechaviva:rice_and_beans"
+  }
+}

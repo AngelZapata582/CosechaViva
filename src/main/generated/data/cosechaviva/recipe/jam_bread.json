@@ -1,0 +1,10 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "minecraft:bread",
+    "cosechaviva:strawberry_jam"
+  ],
+  "result": {
+    "id": "cosechaviva:jam_bread"
+  }
+}

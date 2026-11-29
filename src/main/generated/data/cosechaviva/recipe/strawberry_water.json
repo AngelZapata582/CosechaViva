@@ -1,0 +1,21 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "cosechaviva:strawberry",
+    "cosechaviva:strawberry",
+    "cosechaviva:strawberry",
+    "minecraft:sugar",
+    {
+      "fabric:type": "fabric:components",
+      "base": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:water"
+        }
+      }
+    }
+  ],
+  "result": {
+    "id": "cosechaviva:strawberry_water"
+  }
+}

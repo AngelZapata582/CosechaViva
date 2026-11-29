@@ -1,0 +1,12 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "cosechaviva:tortilla",
+    "cosechaviva:chopped_steak",
+    "cosechaviva:onion",
+    "cosechaviva:red_salsa"
+  ],
+  "result": {
+    "id": "cosechaviva:taco_asada"
+  }
+}

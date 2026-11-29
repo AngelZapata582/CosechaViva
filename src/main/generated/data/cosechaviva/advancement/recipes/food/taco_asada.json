@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "cosechaviva:taco_asada"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_tortilla": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cosechaviva:tortilla"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tortilla"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cosechaviva:taco_asada"
+    ]
+  }
+}

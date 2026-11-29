@@ -1,0 +1,12 @@
+{
+  "type": "cosechaviva:kitchen",
+  "extra_remainder": {
+    "id": "cosechaviva:corn_kernels"
+  },
+  "ingredients": [
+    "cosechaviva:corn"
+  ],
+  "result": {
+    "id": "cosechaviva:corn_husk"
+  }
+}

@@ -64,6 +64,9 @@ public class ModBlockLootProvider extends FabricBlockLootSubProvider {
 				ModItems.CORN, 1, 2, ModItems.CORN_KERNELS, 0, 2,
 				MatchBlock.blockMatches(this.blocks, ModBlocks.CORN_CROP,
 						StatePropertiesPredicate.Builder.properties().hasProperty(TallCornBlock.HALF, DoubleBlockHalf.LOWER))));
+		// Pizza y pastel de fresa: como el pastel vanilla, romperlos no suelta nada.
+		add(ModBlocks.PIZZA, noDrop());
+		add(ModBlocks.STRAWBERRY_CAKE, noDrop());
 		// Arbusto de fresas: roto maduro, 1–3 fresas; en la etapa 2, 1. Lo normal es cosecharlo con clic derecho.
 		add(ModBlocks.STRAWBERRY_BUSH, applyExplosionDecay(ModBlocks.STRAWBERRY_BUSH, LootTable.lootTable()
 				.withPool(LootPool.lootPool()

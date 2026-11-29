@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_stuffed_chili": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cosechaviva:raw_stuffed_chili"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "cosechaviva:stuffed_chili"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_stuffed_chili"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cosechaviva:stuffed_chili"
+    ]
+  }
+}

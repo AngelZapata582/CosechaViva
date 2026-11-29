@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "cosechaviva:cheese",
+    "D": "cosechaviva:flour_dough",
+    "M": [
+      "minecraft:brown_mushroom",
+      "minecraft:red_mushroom"
+    ],
+    "T": "cosechaviva:tomato"
+  },
+  "pattern": [
+    "TMT",
+    "CDC"
+  ],
+  "result": {
+    "id": "cosechaviva:raw_pizza"
+  }
+}

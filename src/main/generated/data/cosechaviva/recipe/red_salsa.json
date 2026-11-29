@@ -1,0 +1,12 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "cosechaviva:tomato",
+    "cosechaviva:chili",
+    "cosechaviva:onion",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "cosechaviva:red_salsa"
+  }
+}

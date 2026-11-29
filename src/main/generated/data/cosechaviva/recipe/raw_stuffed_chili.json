@@ -1,0 +1,11 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "cosechaviva:chili",
+    "cosechaviva:cheese",
+    "minecraft:egg"
+  ],
+  "result": {
+    "id": "cosechaviva:raw_stuffed_chili"
+  }
+}

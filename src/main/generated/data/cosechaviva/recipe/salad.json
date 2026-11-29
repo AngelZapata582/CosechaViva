@@ -1,0 +1,12 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "cosechaviva:lettuce",
+    "cosechaviva:tomato",
+    "cosechaviva:onion",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "cosechaviva:salad"
+  }
+}

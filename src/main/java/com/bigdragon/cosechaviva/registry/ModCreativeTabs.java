@@ -1,5 +1,7 @@
 package com.bigdragon.cosechaviva.registry;
 
+import java.util.stream.Stream;
+
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -44,11 +46,16 @@ public final class ModCreativeTabs {
 		// Semillas junto a las vanilla (Naturales); cosechas comestibles junto a las bayas (Comida y bebida).
 		CreativeModeTabEvents.modifyOutputEvent(NATURAL_BLOCKS).register(output ->
 				output.insertAfter(Items.TORCHFLOWER_SEEDS, ModItems.seeds().toArray(new Item[0])));
-		// Cosechas comestibles junto a las bayas; las que no se comen crudas (arroz, frijoles) en Ingredientes.
-		CreativeModeTabEvents.modifyOutputEvent(FOOD_AND_DRINKS).register(output ->
-				output.insertAfter(Items.GLOW_BERRIES, ModItems.crops().stream().filter(ModCreativeTabs::edible).toArray(Item[]::new)));
+		// Cosechas e ingredientes comestibles junto a las bayas y las comidas al final de Comida y bebida (pizza y pastel
+		// incluidos, como el pastel vanilla); lo que no se come (arroz, frijoles crudos, masas, crudos) en Ingredientes.
+		CreativeModeTabEvents.modifyOutputEvent(FOOD_AND_DRINKS).register(output -> {
+			output.insertAfter(Items.GLOW_BERRIES, Stream.concat(ModItems.crops().stream(), ModItems.ingredients().stream())
+					.filter(ModCreativeTabs::edible).toArray(Item[]::new));
+			ModItems.meals().forEach(output::accept);
+		});
 		CreativeModeTabEvents.modifyOutputEvent(INGREDIENTS).register(output ->
-				output.insertAfter(Items.WHEAT, ModItems.crops().stream().filter(i -> !edible(i)).toArray(Item[]::new)));
+				output.insertAfter(Items.WHEAT, Stream.concat(ModItems.crops().stream(), ModItems.ingredients().stream())
+						.filter(i -> !edible(i)).toArray(Item[]::new)));
 	}
 
 	private static boolean edible(Item item) {

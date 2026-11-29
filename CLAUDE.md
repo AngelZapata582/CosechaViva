@@ -28,6 +28,11 @@ Mod privado de Fabric de comida: cultivos nuevos, ingredientes y recetas al esti
 - Biomas: `BiomeModifications.addFeature(BiomeSelectors.includeByKey(...), VEGETAL_DECORATION, placedKey)`.
 - Durante la generación del mundo no hay luz calculada: `CropBlock.canSurvive` fallaría; los silvestres comprueban solo el suelo.
 - Loot de bloques vanilla: `LootTableEvents.MODIFY` + `Blocks.X.getLootTable()`.
+- **Recetas 26.3**: `FabricRecipeProvider.createRecipeProvider(registries, recipes, advancements)` devuelve un `RecipeProvider` anónimo con `public void buildRecipes()` (Fabric lo hace público). Builders: `shapeless/shaped(...)` del provider, `SimpleCookingRecipeBuilder.smelting/smoking/campfireCooking`; `unlockedBy(..., has(item))` genera el avance que desbloquea la receta en el libro.
+- Remanentes: `Item.Properties.craftRemainder(...)` (la poción de agua no tiene; por eso existe `recipe/KitchenRecipe`, serializer `cosechaviva:kitchen`). El datagen la produce convirtiendo la `ShapelessRecipe` del builder por codec (`ModRecipeProvider.kitchenOutput`). Botella de agua como ingrediente: `DefaultCustomIngredients.components(Ingredient.of(POTION), potion_contents=water)`.
+- `RecipeSerializer` es un record `(MapCodec, StreamCodec)`; se registra en `BuiltInRegistries.RECIPE_SERIALIZER`.
+- Comida: `Item.Properties.food(FoodProperties, Consumable)`; efectos con `ApplyStatusEffectsConsumeEffect`/`RemoveStatusEffectsConsumeEffect`; recipiente al comer `usingConvertsTo`.
+- Bloques tipo pastel: `block/SliceableFoodBlock` (propiedad de mordidas estática en la subclase). Modelos: el pastel de fresa hereda `minecraft:block/cake*`; la pizza, plantillas propias estáticas `models/block/template_pizza*.json`.
 - Comercios de aldeanos: en datos (ver `../pueblovivo/CLAUDE.md`, `trade_set`).
 - Código fuente de referencia: descompilar `~/.gradle/caches/fabric-loom/26.3/minecraft-merged.jar` con Vineflower (`~/.gradle/caches/modules-2/.../vineflower-1.12.0.jar`).
 
@@ -37,3 +42,5 @@ Mod privado de Fabric de comida: cultivos nuevos, ingredientes y recetas al esti
 ## Pruebas
 - `./gradlew runClientGameTest`: `Phase1ClientGameTest` (plantar con el ítem y no en suelo incorrecto, crecer con `random_tick_speed`, polvo de hueso, rangos de drops, cosecha y no-daño del arbusto de fresas, compostaje) y capturas `cosecha-*`.
 - `Phase2ClientGameTest`: plantar, crecer (arroz lejos del agua no crece), maíz (polvo de hueso por arriba, tope de piedra, romper por arriba suelta una vez), drops, semillas del pasto (3000 tiradas), cada feature silvestre y su presencia en los biomas, y un recorrido por 7 biomas reales generando chunks para encontrar cada cultivo silvestre. Capturas `fase2-*`.
+- `Phase3ClientGameTest`: cada receta del mod se fabrica/cocina con muestras de sus ingredientes, recipientes devueltos (20 recetas comprobadas a mano), avance de desbloqueo de cada receta y desbloqueo en vivo, valores de hambre/saturación de la tabla y efectos, pizza y pastel por rebanadas. Capturas `fase3-*`.
+- Arte de la fase 3 en `tools/textures/phase3.py` (lo importa y llama `generate.py`; se ejecuta igual, con el mismo comando).

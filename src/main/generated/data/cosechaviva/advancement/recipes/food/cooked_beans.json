@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_beans": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cosechaviva:beans"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "cosechaviva:cooked_beans"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_beans"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cosechaviva:cooked_beans"
+    ]
+  }
+}

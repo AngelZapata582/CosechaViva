@@ -9,7 +9,7 @@ Especificación completa en [docs/ESPECIFICACION.md](docs/ESPECIFICACION.md).
 |---|---|---|
 | 1 | Base, datagen, tomate, cebolla, lechuga, arbusto de fresas, pestaña creativa | **Hecha** |
 | 2 | Maíz (2 bloques), chile, arroz, frijol; parches silvestres; semillas del pasto | **Hecha** |
-| 3 | Ingredientes, comidas y recetas; pizza y pastel de fresa | Pendiente |
+| 3 | Ingredientes, comidas y recetas; pizza y pastel de fresa | **Hecha** |
 | 4 | Aldeanos, comerciante errante, cofres, animales, tags `c:`, servidor dedicado | Pendiente |
 
 ### Fase 1
@@ -37,10 +37,26 @@ Especificación completa en [docs/ESPECIFICACION.md](docs/ESPECIFICACION.md).
   plantadas.
 - **Pasto** (corto o alto): 2 % por tipo de soltar semillas de tomate, lechuga, chile o arroz.
 
+### Fase 3
+- 14 ingredientes y 22 comidas (ver "Recetas"), con recipientes devueltos, efectos y desbloqueo en el libro.
+- Pizza y pastel de fresa: bloques que se comen por rebanadas con clic derecho, como el pastel. Romperlos no suelta
+  nada (como el pastel vanilla).
+- Compostaje: ingredientes y comidas simples 85 %, comidas elaboradas 100 %.
+
 ### Decisiones y simplificaciones
 - Los cultivos tienen una propiedad `wild` (silvestre): solo la ponen los parches del mundo; no cambia el aspecto.
 - El maíz no está en `minecraft:crops` (las abejas y los aldeanos cambian la edad directamente y no crearían la
   mitad de arriba). Los demás cultivos sí.
+- Recetas sin forma propias (`cosechaviva:kitchen`): en 26.3 la botella de agua (una poción) no devuelve la
+  botella al fabricar y no hay API de Fabric para cambiarlo. La receta propia devuelve la botella, deja dentro del
+  resultado su recipiente (por eso "frijoles con arroz" devuelve un solo tazón) y puede devolver algo extra (el grano
+  de la hoja de maíz).
+- Palomitas: 4 granos de maíz + tazón dan un "tazón de granos" que se cocina; así el tazón no se duplica.
+- Pastel de fresa: la especificación pide "como el pastel vanilla con fresas arriba"; como la mesa es de 3x3, la
+  leche queda en la fila de abajo (1 cubeta en vez de 3).
+- Ingredientes que se comen (tortilla, queso, salsa, arroz y frijoles cocidos, carne picada): la especificación no
+  da números; valores modestos en `ModFoods`.
+- La broma opcional del chile (náusea con la barra llena) no se hizo.
 - Con tijeras el pasto también puede soltar semillas del mod (la condición "sin tijeras" de 26.3 es un predicado
   de registro y no merecía la complejidad).
 - La cosecha con clic derecho del arbusto de fresas está en código (`StrawberryBushBlock`), no en una loot table de
@@ -57,4 +73,50 @@ Especificación completa en [docs/ESPECIFICACION.md](docs/ESPECIFICACION.md).
   (cualquier PNG se puede reemplazar a mano; añadirla a `KEEP` en el script para que no se pise).
 
 ## Recetas
-Llegan en la fase 3.
+"Sin forma" = cualquier orden en la mesa de trabajo. "Cocinar" = horno, ahumador o fogata. La botella de agua, la
+cubeta de leche, la mermelada y los tazones de comida usados como ingrediente devuelven su recipiente. Cada receta
+aparece en el libro al conseguir su ingrediente principal.
+
+### Ingredientes
+| Resultado | Receta |
+|---|---|
+| Masa de maíz | Sin forma: 2 mazorcas + botella de agua |
+| Tortilla | Cocinar: masa de maíz |
+| Hoja de maíz (+1 grano de vuelta) | Sin forma: 1 mazorca |
+| 3 quesos | Sin forma: cubeta de leche |
+| Masa de harina | Sin forma: 3 trigo + botella de agua |
+| Salsa roja | Sin forma: tomate + chile + cebolla + tazón |
+| Arroz cocido | Sin forma: 2 arroz + tazón + botella de agua |
+| Frijoles cocidos | Sin forma: 3 frijoles + tazón + botella de agua |
+| 2 carne asada picada | Sin forma: filete cocido |
+| Tazón de granos de maíz | Sin forma: 4 granos de maíz + tazón |
+| Quesadilla cruda | Sin forma: tortilla + queso |
+| Tamal crudo | Sin forma: hoja de maíz + masa de maíz + carne picada |
+| Chile relleno crudo | Sin forma: chile + queso + huevo |
+| Pizza cruda | Con forma: `T M T` / `Q D Q` (tomate, champiñón, queso, masa de harina) |
+
+### Comidas
+| Comida | Receta | Hambre / sat. | Extra |
+|---|---|---|---|
+| Elote asado | Cocinar: mazorca | 5 / 0.6 | |
+| Palomitas | Cocinar: tazón de granos de maíz | 3 / 0.3 | Rápido; tazón |
+| Tomate asado | Cocinar: tomate | 3 / 0.5 | |
+| Taco de asada | Sin forma: tortilla + carne picada + cebolla + salsa roja | 8 / 0.8 | Devuelve el tazón |
+| Taco de pollo | Sin forma: tortilla + pollo cocido + lechuga + tomate | 7 / 0.8 | |
+| Quesadilla | Cocinar: quesadilla cruda | 6 / 0.7 | |
+| Tamal | Cocinar: tamal crudo | 9 / 0.8 | |
+| Pozole | Sin forma: mazorca + chuleta cocida + chile + cebolla + tazón + botella de agua | 10 / 0.9 | Regeneración I 5 s |
+| Chile relleno | Cocinar: chile relleno crudo | 6 / 0.7 | Resistencia al fuego 10 s |
+| Frijoles con arroz | Sin forma: arroz cocido + frijoles cocidos | 9 / 0.8 | Devuelve 1 tazón |
+| Agua de fresa | Sin forma: 3 fresas + azúcar + botella de agua | 3 / 0.3 | Velocidad I 10 s; bebida |
+| Ensalada | Sin forma: lechuga + tomate + cebolla + tazón | 6 / 0.6 | Quita Hambre |
+| Sopa de tomate | Sin forma: 3 tomates + cebolla + tazón | 7 / 0.6 | |
+| Hamburguesa | Sin forma: pan + filete cocido + lechuga + tomate + queso | 11 / 0.9 | |
+| Sándwich de pollo | Sin forma: pan + pollo cocido + lechuga | 8 / 0.7 | |
+| Onigiri | Sin forma: arroz cocido + alga seca | 5 / 0.6 | Devuelve el tazón |
+| 3 sushis | Sin forma: arroz cocido + alga seca + salmón crudo | 4 / 0.6 c/u | Rápido; devuelve el tazón |
+| Arroz con pollo | Sin forma: arroz cocido + pollo cocido + cebolla | 10 / 0.8 | En el tazón del arroz |
+| Mermelada de fresa | Sin forma: 4 fresas + azúcar + botella vacía | 4 / 0.3 | Bebida |
+| Pan con mermelada | Sin forma: pan + mermelada | 8 / 0.6 | Devuelve la botella |
+| Pizza (bloque) | Cocinar: pizza cruda | 6 rebanadas de 3 / 0.5 | |
+| Pastel de fresa (bloque) | Con forma: `F F F` / `A H A` / `T L T` (fresa, azúcar, huevo, trigo, leche) | 7 rebanadas de 3 / 0.2 | Última rebanada: Absorción I 3 s |

@@ -1,0 +1,14 @@
+{
+  "type": "cosechaviva:kitchen",
+  "ingredients": [
+    "cosechaviva:strawberry",
+    "cosechaviva:strawberry",
+    "cosechaviva:strawberry",
+    "cosechaviva:strawberry",
+    "minecraft:sugar",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "cosechaviva:strawberry_jam"
+  }
+}

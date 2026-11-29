@@ -36,6 +36,13 @@ public final class ModBlocks {
 	/** El frijol se planta directamente. */
 	public static final Block BEAN_CROP = register("bean_crop", p -> new ModCropBlock(() -> ModItems.BEANS, p), crop());
 
+	// ---- Fase 3: comida en bloque (como el pastel) ----
+	public static final Block PIZZA = register("pizza", com.bigdragon.cosechaviva.block.PizzaBlock::new, BlockBehaviour.Properties.of()
+			.mapColor(MapColor.COLOR_ORANGE).forceSolidOn().strength(0.5F).sound(SoundType.WOOL).pushReaction(PushReaction.POPPED));
+	public static final Block STRAWBERRY_CAKE = register("strawberry_cake", com.bigdragon.cosechaviva.block.StrawberryCakeBlock::new,
+			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).forceSolidOn().strength(0.5F).sound(SoundType.WOOL)
+					.pushReaction(PushReaction.POPPED));
+
 	private ModBlocks() {
 	}
 
