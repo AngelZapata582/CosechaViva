@@ -54,8 +54,10 @@ Especificación completa en [docs/ESPECIFICACION.md](docs/ESPECIFICACION.md).
 - **Chile**: crece un 20 % más rápido en biomas cálidos (temperatura ≥ 0.95: sabana, desierto, jungla, badlands).
 - **Tags `c:`**: `c:crops/<cultivo>` y `c:seeds/<cultivo>` (dentro de `c:crops` / `c:seeds`), `c:foods` con todo lo
   comestible y subtags (`foods/fruit`, `foods/vegetable`, `foods/soup`, `foods/edible_when_placed`...), `c:drinks`.
-- Prueba en servidor dedicado con un cliente conectado: está escrita (`Phase4ClientGameTest`), pero se salta hasta
-  que se acepte el EULA de Minecraft en `build/run/clientGameTest/eula.txt` (`eula=true`), que el servidor exige.
+- Probado en un servidor dedicado (el de las pruebas de Fabric) con un cliente conectado: el cliente recibe los
+  ítems y recetas del mod y se pueden poner cultivos; sin errores en el log. El EULA de Minecraft, que ese servidor
+  exige, se acepta con `accept_minecraft_eula=true` en `gradle.properties` (con `false`, esa parte se salta).
+- Los subtags convencionales nuevos (`c:crops/tomato`, `c:seeds/rice`...) tienen nombre en español e inglés.
 
 ### Decisiones y simplificaciones
 - Un único mixin (`mixin/VillagerTradesMixin`): en 26.3 cada nivel de una profesión usa un solo conjunto de comercios

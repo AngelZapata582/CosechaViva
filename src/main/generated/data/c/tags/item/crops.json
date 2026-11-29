@@ -1,12 +1,12 @@
 {
   "values": [
-    "#c:crops/strawberry",
-    "#c:crops/lettuce",
-    "#c:crops/rice",
     "#c:crops/tomato",
     "#c:crops/onion",
+    "#c:crops/lettuce",
+    "#c:crops/strawberry",
     "#c:crops/corn",
     "#c:crops/chili",
+    "#c:crops/rice",
     "#c:crops/bean"
   ]
 }

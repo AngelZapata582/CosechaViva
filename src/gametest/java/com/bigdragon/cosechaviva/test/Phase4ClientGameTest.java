@@ -342,6 +342,11 @@ public class Phase4ClientGameTest implements FabricClientGameTest {
 	private static boolean eulaAccepted() {
 		try {
 			java.nio.file.Path eula = java.nio.file.Path.of("eula.txt");
+			// Aceptado en gradle.properties (accept_minecraft_eula=true): la carpeta de pruebas se limpia en cada
+			// ejecución, así que el archivo se vuelve a escribir aquí.
+			if (Boolean.getBoolean("cosechaviva.acceptEula")) {
+				java.nio.file.Files.writeString(eula, "# Aceptado por Angel en gradle.properties (https://aka.ms/MinecraftEULA)\neula=true\n");
+			}
 			return java.nio.file.Files.exists(eula) && java.nio.file.Files.readString(eula).contains("eula=true");
 		} catch (java.io.IOException e) {
 			return false;

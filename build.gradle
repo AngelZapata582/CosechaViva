@@ -45,6 +45,13 @@ fabricApi {
 	}
 }
 
+// El servidor dedicado de las pruebas exige el EULA; solo se acepta si gradle.properties lo dice.
+tasks.named("runClientGameTest") {
+	jvmArgs "-Dcosechaviva.acceptEula=${project.findProperty('accept_minecraft_eula') ?: 'false'}"
+	// Lista los tags sin traducir (si los hubiera) en vez del aviso corto.
+	jvmArgs "-Dfabric-tag-conventions-v2.missingTagTranslationWarning=VERBOSE"
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"

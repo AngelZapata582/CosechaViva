@@ -56,5 +56,18 @@
   "item.cosechaviva.tomato_seeds": "Tomato Seeds",
   "item.cosechaviva.tomato_soup": "Tomato Soup",
   "item.cosechaviva.tortilla": "Tortilla",
-  "itemGroup.cosechaviva.main": "Cosecha Viva"
+  "itemGroup.cosechaviva.main": "Cosecha Viva",
+  "tag.item.c.crops.bean": "Beans Crops",
+  "tag.item.c.crops.chili": "Chili Peppers Crops",
+  "tag.item.c.crops.corn": "Corn Crops",
+  "tag.item.c.crops.lettuce": "Lettuce Crops",
+  "tag.item.c.crops.onion": "Onions Crops",
+  "tag.item.c.crops.rice": "Rice Crops",
+  "tag.item.c.crops.strawberry": "Strawberries Crops",
+  "tag.item.c.crops.tomato": "Tomatoes Crops",
+  "tag.item.c.seeds.chili": "Chili Seeds",
+  "tag.item.c.seeds.corn": "Corn Seeds",
+  "tag.item.c.seeds.lettuce": "Lettuce Seeds",
+  "tag.item.c.seeds.rice": "Rice Seeds",
+  "tag.item.c.seeds.tomato": "Tomato Seeds"
 }

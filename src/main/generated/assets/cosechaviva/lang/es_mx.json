@@ -56,5 +56,18 @@
   "item.cosechaviva.tomato_seeds": "Semillas de tomate",
   "item.cosechaviva.tomato_soup": "Sopa de tomate",
   "item.cosechaviva.tortilla": "Tortilla",
-  "itemGroup.cosechaviva.main": "Cosecha Viva"
+  "itemGroup.cosechaviva.main": "Cosecha Viva",
+  "tag.item.c.crops.bean": "Cultivos: frijoles",
+  "tag.item.c.crops.chili": "Cultivos: chiles",
+  "tag.item.c.crops.corn": "Cultivos: maíz",
+  "tag.item.c.crops.lettuce": "Cultivos: lechugas",
+  "tag.item.c.crops.onion": "Cultivos: cebollas",
+  "tag.item.c.crops.rice": "Cultivos: arroz",
+  "tag.item.c.crops.strawberry": "Cultivos: fresas",
+  "tag.item.c.crops.tomato": "Cultivos: tomates",
+  "tag.item.c.seeds.chili": "Semillas de chile",
+  "tag.item.c.seeds.corn": "Semillas de maíz",
+  "tag.item.c.seeds.lettuce": "Semillas de lechuga",
+  "tag.item.c.seeds.rice": "Semillas de arroz",
+  "tag.item.c.seeds.tomato": "Semillas de tomate"
 }

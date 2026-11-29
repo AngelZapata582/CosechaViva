@@ -37,7 +37,8 @@ Mod privado de Fabric de comida: cultivos nuevos, ingredientes y recetas al esti
 - Aldeanos que cultivan: tags `minecraft:villager_plantable_seeds` (plantan `BlockItem` en tierra de cultivo) y `villager_picks_up`; cosechan cualquier `CropBlock` maduro.
 - Comida de animales: tags `minecraft:chicken_food`, `pig_food`, `fox_food`.
 - Datagen: los componentes de los ítems no están enlazados (`item.components()` falla); y `Map.of` cambia de orden en cada ejecución (usar orden fijo para que el JSON no cambie).
-- Servidor dedicado en pruebas: `context.worldBuilder().createServer()` + `server.connect()`. Corre en `build/run/clientGameTest` y **exige el EULA** (`eula.txt` con `eula=true`); aceptarlo lo decide Angel, no Claude. Sin él, el test lo salta con aviso.
+- Servidor dedicado en pruebas: `context.worldBuilder().createServer()` + `server.connect()`. Corre en `build/run/clientGameTest` y **exige el EULA**. Angel lo aceptó (28/11/2026): `accept_minecraft_eula=true` en `gradle.properties` → `-Dcosechaviva.acceptEula` → el test escribe `eula.txt` (la carpeta se limpia en cada ejecución). Con `false`, se salta.
+- Tags `c:` nuevos necesitan traducción `tag.item.c.<ruta con puntos>` o Fabric avisa en el log; `runClientGameTest` lleva `missingTagTranslationWarning=VERBOSE` para listar los que falten.
 - Código fuente de referencia: descompilar `~/.gradle/caches/fabric-loom/26.3/minecraft-merged.jar` con Vineflower (`~/.gradle/caches/modules-2/.../vineflower-1.12.0.jar`).
 
 ## Arte

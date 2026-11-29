@@ -1,9 +1,9 @@
 {
   "values": [
-    "#c:seeds/rice",
-    "#c:seeds/corn",
     "#c:seeds/tomato",
+    "#c:seeds/lettuce",
+    "#c:seeds/corn",
     "#c:seeds/chili",
-    "#c:seeds/lettuce"
+    "#c:seeds/rice"
   ]
 }

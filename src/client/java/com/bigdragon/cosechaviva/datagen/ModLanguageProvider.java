@@ -90,6 +90,19 @@ public abstract class ModLanguageProvider extends FabricLanguageProvider {
 		item(l, ModItems.JAM_BREAD, "Pan con mermelada", "Bread with Jam");
 		block(l, ModBlocks.PIZZA, "Pizza", "Pizza");
 		block(l, ModBlocks.STRAWBERRY_CAKE, "Pastel de fresa", "Strawberry Cake");
+
+		// ---- Fase 4: nombres de los tags convencionales nuevos (los muestran los visores de recetas) ----
+		String[][] crops = { { "tomato", "Tomates", "Tomatoes" }, { "onion", "Cebollas", "Onions" }, { "lettuce", "Lechugas", "Lettuce" },
+				{ "strawberry", "Fresas", "Strawberries" }, { "corn", "Maíz", "Corn" }, { "chili", "Chiles", "Chili Peppers" },
+				{ "rice", "Arroz", "Rice" }, { "bean", "Frijoles", "Beans" } };
+		for (String[] c : crops) {
+			l.add(new Entry("tag.item.c.crops." + c[0], "Cultivos: " + c[1].toLowerCase(), c[2] + " Crops"));
+		}
+		String[][] seeds = { { "tomato", "tomate", "Tomato" }, { "lettuce", "lechuga", "Lettuce" }, { "corn", "maíz", "Corn" },
+				{ "chili", "chile", "Chili" }, { "rice", "arroz", "Rice" } };
+		for (String[] s : seeds) {
+			l.add(new Entry("tag.item.c.seeds." + s[0], "Semillas de " + s[1], s[2] + " Seeds"));
+		}
 		return l;
 	}
 
