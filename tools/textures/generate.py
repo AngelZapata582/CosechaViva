@@ -731,8 +731,13 @@ def main() -> None:
     import phase3
     phase3.generate_all()
 
-    # Ícono del mod: el tomate a 128x128, sin suavizado.
-    icon = item_tomato().img.resize((128, 128), Image.NEAREST)
+    # Sprites v2 dibujados a mano (sprites*.py): pisan los ítems y cultivos de arriba, respetando KEEP.
+    import sprites
+    sprites.main(KEEP)
+
+    # Ícono del mod: el tomate v2 a 128x128, sin suavizado.
+    import sprites_items
+    icon = sprites_items.tomato().resize((128, 128), Image.NEAREST)
     (ASSETS / "icon.png").parent.mkdir(parents=True, exist_ok=True)
     icon.save(ASSETS / "icon.png")
     print("Texturas generadas en", ASSETS)
